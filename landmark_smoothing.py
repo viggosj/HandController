@@ -1,5 +1,5 @@
 class LandmarkSmoother:
-    def __init__(self, alpha=0.4):
+    def __init__(self, alpha=0.3):
         self.alpha = alpha
 
         self.previous_x = None

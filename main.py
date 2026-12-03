@@ -4,11 +4,10 @@ import keyboard
 import pyautogui
 
 from hand_tracker import HandTracker
-from gesture_detector import GestureDetector
 from cursor_controller import CursorController
 from landmark_smoothing import LandmarkSmoother
 
-DEBUG = False
+DEBUG = True  # Set to False to disable debug window
 
 # Locate model relative to this script
 MODEL_PATH = ("models/hand_landmarker.task")
@@ -76,12 +75,9 @@ def main():
     tracker = HandTracker(MODEL_PATH)
     cursor = CursorController()
     smoother = LandmarkSmoother()
-    gd = GestureDetector()
 
     camera = cv2.VideoCapture(0)
-    #camera.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    #camera.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-
+    
     if not camera.isOpened():
         tracker.close()
         raise RuntimeError("Could not open webcam")
@@ -121,17 +117,6 @@ def main():
 
                     cursor.move_cursor(smooth_x, smooth_y)
 
-                    # Detect thumb press
-                    thumb_pressed, distance = gd.detect_thumb_press(hand)
-                    print(f"Thumb-index distance: {distance:.3f}")
-
-                    # Trigger click only when gesture first activates
-                    if thumb_pressed and not mouse_button_down:
-                        pyautogui.click(button='left')
-                        mouse_button_down = True
-
-                    elif not thumb_pressed:
-                        mouse_button_down = False
 
                     height, width, _ = frame.shape
 
@@ -149,7 +134,6 @@ def main():
                     )
 
             else:
-                gd.thumb_pressed = False
                 mouse_button_down = False
 
                 cv2.putText(
@@ -180,7 +164,7 @@ def main():
             if DEBUG:
                 if cv2.waitKey(1) & 0xFF == ord('q'):
                     break
-            elif keyboard.is_pressed('esc'):
+            if keyboard.is_pressed('esc'):
                 break
 
     finally:
