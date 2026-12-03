@@ -22,7 +22,7 @@ class CursorController:
         x_min = 0.2
         x_max = 0.8
         y_min = 0.2
-        y_max = 0.8
+        y_max = 0.75
 
         # Map hand coordinates to the active region
         normalized_x = (hand_x - x_min) / (x_max - x_min)
