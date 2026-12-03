@@ -184,7 +184,6 @@ def main():
                 break
 
     finally:
-
         camera.release()
         tracker.close()
         cv2.destroyAllWindows()
